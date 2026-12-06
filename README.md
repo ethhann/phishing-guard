@@ -5,19 +5,6 @@
 
 ---
 
-## 專案亮點（推甄面試重點）
-
-| 技術面 | 說明 |
-|--------|------|
-| **雙模式輸入** | ① 上傳 `.eml` 原始檔：在瀏覽器本機解析 `From`、`Reply-To`、`Return-Path`、`SPF/DKIM/DMARC` 標頭，並偵測 HTML 顯示文字與實際 `<a href>` 不符的隱藏連結。 ② 純文字快速檢查：直接貼上可疑信件即可分析，報告會標註「缺少伺服器標頭驗證」。 |
-| **多層次網址逐一查核** | 用 `tldts` 拆解主網域與子網域、串接 **RDAP** 查網域註冊天數、**Cloudflare DoH** 查 SPF/DMARC DNS 紀錄、比對 **OpenPhish** 釣魚黑名單，所有輸出連結皆做 **Defang 無害化**（`hxxps://...[.]...`）防止誤點。 |
-| **LLM Prompt 工程** | 要求模型檢查視覺混淆（`g0v` 冒充 `gov`、`paypa1` 冒充 `paypal`），並以 `<untrusted_email>` 標示待分析內容，降低郵件指令影響模型的機會；模型結果仍可能有誤。 |
-| **多模型支援與免費備援** | 預設使用 Particle-1，備援依序為 NVIDIA Nemotron 3 Ultra 550B A55B 與 OpenRouter 免費自動路由。免費模型可能限流或不可用；另支援手動選擇 OpenAI、Google Gemini 與自訂 OpenAI 相容端點。 |
-| **混合風險評分** | LLM 判讀會和程式規則線索一起呈現；信件標頭中的 SPF/DMARC 結果、近期註冊網域、隱藏連結不一致與黑名單命中可提高風險分數。規則門檻尚未以大型資料集校準，結果供參考。 |
-| **純前端靜態部署** | 不需自建後端，可部署到 GitHub Pages。郵件在瀏覽器解析，但內文會傳給使用者所選的 LLM；查詢網域資訊時會連線到外部查核服務。請勿輸入敏感郵件，並查看模型服務的資料政策。 |
-
----
-
 ## 技術棧
 
 - **前端框架**：React 18 + Vite + TypeScript
@@ -107,26 +94,6 @@ VITE v6.x.x  ready in xxx ms
 
 ---
 
-## 部署到 GitHub Pages（讓別人也能用）
-
-1. 在 GitHub 建一個新的 Repository（例如 `mailshield`）
-2. 把整個專案資料夾推上去（⚠️ 確認 `.env.local` **沒有**被提交！）：
-   ```bash
-   git init
-   git add .
-   git commit -m "init: MailShield phishing forensics tool"
-   git branch -M main
-   git remote add origin https://github.com/你的帳號/mailshield.git
-   git push -u origin main
-   ```
-3. 到 GitHub Repository 的 **Settings → Pages → Build and deployment → Source**，選擇 **GitHub Actions**
-4. 專案已內建 `.github/workflows/deploy.yml`，推送後會**自動建置並發布**
-5. 等 1～2 分鐘後，到 **Settings → Pages** 就能看到公開網址（格式為 `https://你的帳號.github.io/mailshield/`）
-6. 訪客打開網頁後自己輸入 API Key 就能使用（金鑰只存在訪客自己的瀏覽器，你不會看到）
-
-> ⚠️ 如果 GitHub Pages 的子路徑載入空白，請打開 `vite.config.ts`，把 `base: './'` 改成 `base: '/mailshield/'`（替換成你的 Repository 名稱），重新推送即可。
-
----
 
 ## 專案結構說明
 
